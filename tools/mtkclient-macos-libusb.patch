@@ -1,0 +1,28 @@
+diff --git a/mtkclient/Library/Connection/usblib.py b/mtkclient/Library/Connection/usblib.py
+index 16c4f8e..9ed429f 100644
+--- a/mtkclient/Library/Connection/usblib.py
++++ b/mtkclient/Library/Connection/usblib.py
+@@ -131,8 +131,22 @@ class UsbClass(DeviceClass):
+         self._libusb_dll = None
+         self.queue = Queue()
+         self.rxleft = bytearray()
+-        if sys.platform.startswith('freebsd') or sys.platform.startswith('linux') or sys.platform.startswith('darwin'):
++        if sys.platform.startswith('freebsd') or sys.platform.startswith('linux'):
+             self.backend = usb.backend.libusb1.get_backend(find_library=lambda x: "libusb-1.0.so")
++        elif sys.platform.startswith('darwin'):
++            # macOS ships libusb as .dylib, not .so; loading "libusb-1.0.so" returns
++            # None here, which silently disables USB and forces the preloader-serial path.
++            # Under sudo the dyld search path drops Homebrew, so fall back to absolute paths.
++            import ctypes.util
++            import os as _os
++            _dylib = ctypes.util.find_library("usb-1.0")
++            if not _dylib:
++                for _p in ("/opt/homebrew/lib/libusb-1.0.dylib", "/usr/local/lib/libusb-1.0.dylib"):
++                    if _os.path.exists(_p):
++                        _dylib = _p
++                        break
++            self.backend = usb.backend.libusb1.get_backend(
++                find_library=lambda x: _dylib or "libusb-1.0.dylib")
+         elif sys.platform.startswith('win32'):
+             # Prefer the bundled libusb DLL shipped with mtkclient (mtkclient/Windows)
+             import os as _os

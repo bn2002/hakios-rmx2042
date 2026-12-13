@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="28dp"
+    android:background="#FF000000">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Realme 6i · RMX2042"
+        android:textColor="#FF8E8E93"
+        android:textSize="15sp"
+        android:paddingBottom="44dp" />
+
+    <Button
+        android:id="@+id/boot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="72dp"
+        android:text="BOOT iOS"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFFFF"
+        android:background="#FF0A84FF" />
+
+    <TextView
+        android:id="@+id/status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ready. Tap to boot into iOS."
+        android:textColor="#FFEBEBF0"
+        android:textSize="15sp"
+        android:gravity="center"
+        android:paddingTop="28dp" />
+
+    <Button
+        android:id="@+id/check"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="52dp"
+        android:text="Check root"
+        android:textSize="15sp"
+        android:textColor="#FF0A84FF"
+        android:background="#FF1C1C1E"
+        android:layout_marginTop="40dp" />
+</LinearLayout>

@@ -1,0 +1,38 @@
+# Nothing of Apple's, nothing of the vendor's, nothing of your phone's (LEGAL.md).
+# Your partition backups and run logs live here, never in git:
+/backup/
+/logs/
+
+# firmware pulled from your own phone, and headers generated from it
+device/rmx2042/fw-*/
+device/rmx2042/mtkloader/touchfw.h
+device/rmx2042/mtkloader/nvtfw.h
+device/rmx2042/mtkloader/camjn1.h
+device/rmx2042/mtkloader/camrx.h
+# camera register tables are the vendor's: generated locally by tools/camfront.py / camtable.py / camrx.py
+redwood_mtkcam_jn1.h
+redwood_mtkcam_rx.h
+redwood_rmxcam_gm1.h
+
+# build output
+*.o
+*.obj
+*.efi
+*.bin
+*.img
+*.apfs
+*.ipsw
+*.dmg
+*.gz
+*.dylib
+*.patch.new
+android/bootios/out/
+android/bootios/android-14/
+android/bootios/bt28/
+android/bootios/android.jar
+*.apk
+*.idsig
+*.keystore
+__pycache__/
+.DS_Store
+device/rmx2042/tools/regdump/regdump
